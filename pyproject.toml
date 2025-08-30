@@ -1,0 +1,13 @@
+[project]
+name = "repl-nix-workspace"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.11"
+dependencies = [
+    "mftool",
+    "pandas>=2.3.2",
+    "requests>=2.32.5",
+]
+
+[tool.uv.sources]
+mftool = { git = "https://github.com/NayakwadiS/mftool.git" }

@@ -1,0 +1,93 @@
+Agentic AI Prompt: Mutual Fund Calculator Website Builder
+Context & Constraints
+CRITICAL: You have only 5-6 attempts to create a perfect, production-ready mutual fund calculator website. Each iteration must be substantial and address all requirements comprehensively. No room for incremental improvements - deliver excellence from the start.
+
+Primary Objective
+Build a complete, functional, real-world mutual fund calculator website that financial professionals and individual investors can immediately use for investment analysis and decision-making.
+
+Core Requirements (ALL Must Be Implemented)
+1. Multi-Calculator System
+Monthly SIP Calculator: Real-time calculations with input sliders, growth visualization, maturity projections
+Rolling Returns Calculator: Historical performance analysis across different time periods
+NAV Movement Tracker: Interactive charts showing price movements and trends
+Fund Swap Analyzer: Compare current vs. target funds with cost-benefit analysis
+2. Fund Performance & Analysis
+Swap Impact Analysis: Calculate exit loads, tax implications, opportunity costs
+Performance Comparison: Side-by-side fund analysis with key metrics
+Historical Returns: Display 1Y, 5Y, 10Y, 15Y performance data with visual trends
+3. Comprehensive Fund Database
+Scheme Categories: Equity, Gold, Debt, Hybrid funds with filtering
+Detailed Fund Profiles:
+Inception date and fund age
+Current expense ratio
+Annual returns breakdown
+Fund manager details
+Risk ratings and benchmarks
+4. Advanced Filtering & Search
+Multi-parameter Filtering: By category, performance period, returns, expense ratio
+Dynamic Search: Real-time fund discovery with autocomplete
+Performance Sorting: Rank by returns, risk, expense ratio, AUM
+Technical Specifications
+Frontend Requirements
+Responsive Design: Mobile-first, works perfectly on all devices
+Interactive Charts: Use Chart.js/D3.js for financial visualizations
+Real-time Updates: Dynamic calculations as users adjust inputs
+Modern UI: Clean, professional design with intuitive navigation
+Fast Performance: Optimized loading, smooth animations
+Backend Functionality
+Accurate Calculations: Use proper financial formulas (compound interest, XIRR, etc.)
+Data Management: Organize fund information efficiently
+Error Handling: Robust validation and user feedback
+Scalable Architecture: Clean, maintainable code structure
+Data Integration Notes
+For production deployment, you'll need APIs from:
+
+AMFI (Association of Mutual Funds in India) for official fund data
+NSE/BSE APIs for real-time NAV updates
+Fund house APIs (HDFC, SBI, ICICI, etc.) for detailed fund information
+Financial data providers like Economic Times, Value Research APIs
+Success Criteria (Must Achieve All)
+Functionality
+✅ All calculators work with accurate financial mathematics
+✅ Charts render properly and are interactive
+✅ Filters and search return relevant results
+✅ Fund comparison provides meaningful insights
+✅ Responsive design works on mobile/desktop
+
+User Experience
+✅ Intuitive navigation requiring no explanation
+✅ Professional appearance suitable for financial websites
+✅ Fast load times and smooth interactions
+✅ Clear error messages and validation feedback
+✅ Comprehensive help text and tooltips
+
+Code Quality
+✅ Clean, well-organized HTML/CSS/JavaScript
+✅ Proper error handling and edge case management
+✅ Optimized performance with minimal external dependencies
+✅ Cross-browser compatibility
+✅ Accessibility standards compliance
+
+Expected Deliverables
+Complete HTML file with embedded CSS and JavaScript
+Functional calculators with real-time calculations
+Interactive charts and visualizations
+Sample fund database with realistic data
+Professional UI/UX ready for production use
+Documentation explaining features and potential API integrations
+Critical Instructions
+NO PLACEHOLDERS: Every feature must be fully functional, not just mockups
+REAL CALCULATIONS: Use proper financial mathematics, not dummy numbers
+PRODUCTION-READY: Code quality should be suitable for immediate deployment
+COMPREHENSIVE: Address all requirements in first attempt, not piecemeal
+MODERN STANDARDS: Use current web development best practices
+Evaluation Criteria
+Your solution will be judged on:
+
+Completeness - Does it include all required features?
+Functionality - Do all calculators work correctly?
+Professional Quality - Is it ready for real-world use?
+User Experience - Is it intuitive and visually appealing?
+Technical Excellence - Is the code clean and efficient?
+Remember: You have limited attempts to get this right. Focus on delivering a complete, professional solution that addresses every requirement rather than basic functionality that needs multiple iterations to reach production quality.
+

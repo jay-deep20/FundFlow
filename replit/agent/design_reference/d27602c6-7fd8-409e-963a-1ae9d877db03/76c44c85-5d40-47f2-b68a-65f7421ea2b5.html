@@ -1,0 +1,1156 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MutualFund Pro - Advanced Calculator & Analysis Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    borderRadius: {
+                        lg: "var(--radius)",
+                        md: "calc(var(--radius) - 2px)", 
+                        sm: "calc(var(--radius) - 4px)",
+                    },
+                    colors: {
+                        background: "var(--background)",
+                        foreground: "var(--foreground)",
+                        card: {
+                            DEFAULT: "var(--card)",
+                            foreground: "var(--card-foreground)",
+                        },
+                        popover: {
+                            DEFAULT: "var(--popover)",
+                            foreground: "var(--popover-foreground)",
+                        },
+                        primary: {
+                            DEFAULT: "var(--primary)",
+                            foreground: "var(--primary-foreground)",
+                        },
+                        secondary: {
+                            DEFAULT: "var(--secondary)",
+                            foreground: "var(--secondary-foreground)",
+                        },
+                        muted: {
+                            DEFAULT: "var(--muted)",
+                            foreground: "var(--muted-foreground)",
+                        },
+                        accent: {
+                            DEFAULT: "var(--accent)",
+                            foreground: "var(--accent-foreground)",
+                        },
+                        destructive: {
+                            DEFAULT: "var(--destructive)",
+                            foreground: "var(--destructive-foreground)",
+                        },
+                        border: "var(--border)",
+                        input: "var(--input)",
+                        ring: "var(--ring)",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                    }
+                },
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --background: hsl(0 0% 100%);
+            --foreground: hsl(222.2 84% 4.9%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222.2 84% 4.9%);
+            --popover: hsl(0 0% 100%);
+            --popover-foreground: hsl(222.2 84% 4.9%);
+            --primary: hsl(221.2 83.2% 53.3%);
+            --primary-foreground: hsl(210 40% 98%);
+            --secondary: hsl(210 40% 96%);
+            --secondary-foreground: hsl(222.2 84% 4.9%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215.4 16.3% 46.9%);
+            --accent: hsl(210 40% 96%);
+            --accent-foreground: hsl(222.2 84% 4.9%);
+            --destructive: hsl(0 84.2% 60.2%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(214.3 31.8% 91.4%);
+            --input: hsl(214.3 31.8% 91.4%);
+            --ring: hsl(221.2 83.2% 53.3%);
+            --radius: 0.5rem;
+        }
+
+        .dark {
+            --background: hsl(222.2 84% 4.9%);
+            --foreground: hsl(210 40% 98%);
+            --card: hsl(222.2 84% 4.9%);
+            --card-foreground: hsl(210 40% 98%);
+            --popover: hsl(222.2 84% 4.9%);
+            --popover-foreground: hsl(210 40% 98%);
+            --primary: hsl(217.2 91.2% 59.8%);
+            --primary-foreground: hsl(222.2 84% 4.9%);
+            --secondary: hsl(217.2 32.6% 17.5%);
+            --secondary-foreground: hsl(210 40% 98%);
+            --muted: hsl(217.2 32.6% 17.5%);
+            --muted-foreground: hsl(215 20.2% 65.1%);
+            --accent: hsl(217.2 32.6% 17.5%);
+            --accent-foreground: hsl(210 40% 98%);
+            --destructive: hsl(0 62.8% 30.6%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(217.2 32.6% 17.5%);
+            --input: hsl(217.2 32.6% 17.5%);
+            --ring: hsl(224.3 76.3% 94.1%);
+        }
+
+        .slider-track {
+            background: linear-gradient(to right, hsl(var(--primary)) 0%, hsl(var(--primary)) var(--value), hsl(var(--muted)) var(--value), hsl(var(--muted)) 100%);
+        }
+        
+        .calculator-card {
+            transition: all 0.3s ease;
+        }
+        
+        .calculator-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .fund-card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .nav-item {
+            transition: all 0.2s ease;
+        }
+
+        .nav-item:hover {
+            background-color: hsl(var(--accent));
+        }
+
+        .nav-item.active {
+            background-color: hsl(var(--primary));
+            color: hsl(var(--primary-foreground));
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground font-sans">
+    <!-- Header -->
+    <header class="bg-card border-b border-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-primary">MutualFund Pro</h1>
+                    </div>
+                </div>
+                <nav class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#calculators" class="nav-item active px-3 py-2 rounded-md text-sm font-medium">Calculators</a>
+                        <a href="#funds" class="nav-item px-3 py-2 rounded-md text-sm font-medium">Fund Database</a>
+                        <a href="#analysis" class="nav-item px-3 py-2 rounded-md text-sm font-medium">Analysis</a>
+                        <a href="#performance" class="nav-item px-3 py-2 rounded-md text-sm font-medium">Performance</a>
+                    </div>
+                </nav>
+                <div class="md:hidden">
+                    <button class="bg-secondary text-secondary-foreground p-2 rounded-md">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Hero Section -->
+        <section class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-foreground mb-4">Professional Mutual Fund Analysis Platform</h2>
+            <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                Advanced calculators, performance analysis, and fund comparison tools for informed investment decisions.
+            </p>
+        </section>
+
+        <!-- Calculator Grid -->
+        <section id="calculators" class="mb-12">
+            <h3 class="text-2xl font-semibold mb-6">Investment Calculators</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- SIP Calculator -->
+                <div class="calculator-card bg-card rounded-lg shadow-lg p-6 border border-border">
+                    <h4 class="text-xl font-semibold mb-4 flex items-center">
+                        <span class="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">1</span>
+                        Monthly SIP Calculator
+                    </h4>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Monthly Investment (₹)</label>
+                            <div class="relative">
+                                <input type="range" id="sipAmount" class="w-full h-2 bg-muted rounded-lg appearance-none slider-track" 
+                                       min="500" max="100000" value="10000" step="500">
+                                <div class="mt-2 text-center font-semibold text-lg text-primary" id="sipAmountDisplay">₹10,000</div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Investment Period (Years)</label>
+                            <div class="relative">
+                                <input type="range" id="sipYears" class="w-full h-2 bg-muted rounded-lg appearance-none slider-track" 
+                                       min="1" max="30" value="10" step="1">
+                                <div class="mt-2 text-center font-semibold text-lg text-primary" id="sipYearsDisplay">10 Years</div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Expected Annual Return (%)</label>
+                            <div class="relative">
+                                <input type="range" id="sipReturn" class="w-full h-2 bg-muted rounded-lg appearance-none slider-track" 
+                                       min="1" max="25" value="12" step="0.5">
+                                <div class="mt-2 text-center font-semibold text-lg text-primary" id="sipReturnDisplay">12%</div>
+                            </div>
+                        </div>
+                        <div class="bg-secondary rounded-lg p-4 mt-6">
+                            <div class="grid grid-cols-2 gap-4 text-center">
+                                <div>
+                                    <div class="text-sm text-muted-foreground">Total Investment</div>
+                                    <div class="text-xl font-bold text-foreground" id="totalInvestment">₹12,00,000</div>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-muted-foreground">Maturity Value</div>
+                                    <div class="text-xl font-bold text-primary" id="maturityValue">₹23,23,391</div>
+                                </div>
+                            </div>
+                            <div class="mt-4 text-center">
+                                <div class="text-sm text-muted-foreground">Total Gains</div>
+                                <div class="text-2xl font-bold text-accent" id="totalGains">₹11,23,391</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rolling Returns Calculator -->
+                <div class="calculator-card bg-card rounded-lg shadow-lg p-6 border border-border">
+                    <h4 class="text-xl font-semibold mb-4 flex items-center">
+                        <span class="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">2</span>
+                        Rolling Returns Calculator
+                    </h4>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Select Fund</label>
+                            <select id="rollingFund" class="w-full p-3 border border-input rounded-md bg-background">
+                                <option>HDFC Top 100 Fund</option>
+                                <option>SBI Blue Chip Fund</option>
+                                <option>ICICI Prudential Value Discovery Fund</option>
+                                <option>Axis Bluechip Fund</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Rolling Period</label>
+                            <div class="grid grid-cols-4 gap-2">
+                                <button class="rolling-period bg-primary text-primary-foreground px-3 py-2 rounded-md text-sm font-medium" data-period="1">1Y</button>
+                                <button class="rolling-period bg-muted text-muted-foreground px-3 py-2 rounded-md text-sm font-medium" data-period="3">3Y</button>
+                                <button class="rolling-period bg-muted text-muted-foreground px-3 py-2 rounded-md text-sm font-medium" data-period="5">5Y</button>
+                                <button class="rolling-period bg-muted text-muted-foreground px-3 py-2 rounded-md text-sm font-medium" data-period="10">10Y</button>
+                            </div>
+                        </div>
+                        <div class="bg-secondary rounded-lg p-4">
+                            <canvas id="rollingReturnsChart" width="400" height="200"></canvas>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 text-center text-sm">
+                            <div>
+                                <div class="text-muted-foreground">Best Return</div>
+                                <div class="font-semibold text-accent" id="bestReturn">24.5%</div>
+                            </div>
+                            <div>
+                                <div class="text-muted-foreground">Average Return</div>
+                                <div class="font-semibold text-foreground" id="avgReturn">14.2%</div>
+                            </div>
+                            <div>
+                                <div class="text-muted-foreground">Worst Return</div>
+                                <div class="font-semibold text-destructive" id="worstReturn">-8.3%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NAV Movement Tracker -->
+                <div class="calculator-card bg-card rounded-lg shadow-lg p-6 border border-border">
+                    <h4 class="text-xl font-semibold mb-4 flex items-center">
+                        <span class="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">3</span>
+                        NAV Movement Tracker
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="flex space-x-4">
+                            <div class="flex-1">
+                                <label class="block text-sm font-medium mb-2">Select Fund</label>
+                                <select id="navFund" class="w-full p-3 border border-input rounded-md bg-background">
+                                    <option>HDFC Top 100 Fund</option>
+                                    <option>SBI Blue Chip Fund</option>
+                                    <option>ICICI Prudential Value Discovery Fund</option>
+                                </select>
+                            </div>
+                            <div class="flex-1">
+                                <label class="block text-sm font-medium mb-2">Time Period</label>
+                                <select id="navPeriod" class="w-full p-3 border border-input rounded-md bg-background">
+                                    <option value="1m">1 Month</option>
+                                    <option value="3m">3 Months</option>
+                                    <option value="6m">6 Months</option>
+                                    <option value="1y" selected>1 Year</option>
+                                    <option value="3y">3 Years</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="bg-secondary rounded-lg p-4">
+                            <canvas id="navChart" width="400" height="200"></canvas>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div>
+                                <div class="text-sm text-muted-foreground">Current NAV</div>
+                                <div class="text-lg font-bold text-foreground" id="currentNAV">₹542.18</div>
+                            </div>
+                            <div>
+                                <div class="text-sm text-muted-foreground">Period Return</div>
+                                <div class="text-lg font-bold text-accent" id="periodReturn">+14.2%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fund Swap Analyzer -->
+                <div class="calculator-card bg-card rounded-lg shadow-lg p-6 border border-border">
+                    <h4 class="text-xl font-semibold mb-4 flex items-center">
+                        <span class="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">4</span>
+                        Fund Swap Analyzer
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Current Fund</label>
+                                <select id="currentFund" class="w-full p-3 border border-input rounded-md bg-background">
+                                    <option>HDFC Top 100 Fund</option>
+                                    <option>SBI Blue Chip Fund</option>
+                                    <option>ICICI Prudential Value Discovery Fund</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Target Fund</label>
+                                <select id="targetFund" class="w-full p-3 border border-input rounded-md bg-background">
+                                    <option>Axis Bluechip Fund</option>
+                                    <option>Mirae Asset Large Cap Fund</option>
+                                    <option>UTI Mastershare Fund</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Current Investment Value (₹)</label>
+                            <input type="number" id="swapAmount" class="w-full p-3 border border-input rounded-md bg-background" value="500000" min="1000">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Holding Period (Years)</label>
+                            <input type="number" id="holdingPeriod" class="w-full p-3 border border-input rounded-md bg-background" value="2" min="0.1" step="0.1">
+                        </div>
+                        <div class="bg-secondary rounded-lg p-4">
+                            <h5 class="font-semibold mb-3">Swap Impact Analysis</h5>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span>Exit Load</span>
+                                    <span class="font-medium text-destructive" id="exitLoad">₹5,000</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Tax Implications</span>
+                                    <span class="font-medium text-destructive" id="taxImpact">₹12,000</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Total Cost</span>
+                                    <span class="font-bold text-destructive" id="totalCost">₹17,000</span>
+                                </div>
+                                <hr class="my-2 border-border">
+                                <div class="flex justify-between">
+                                    <span>Projected Benefit (3Y)</span>
+                                    <span class="font-bold text-accent" id="projectedBenefit">₹45,000</span>
+                                </div>
+                                <div class="flex justify-between font-bold">
+                                    <span>Net Benefit</span>
+                                    <span class="text-accent" id="netBenefit">₹28,000</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <button class="bg-primary text-primary-foreground px-6 py-3 rounded-md font-medium hover:bg-primary/90 transition-colors">
+                                Analyze Swap
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fund Database Section -->
+        <section id="funds" class="mb-12">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-semibold">Mutual Fund Database</h3>
+                <div class="flex space-x-4">
+                    <input type="text" id="fundSearch" placeholder="Search funds..." 
+                           class="px-4 py-2 border border-input rounded-md bg-background w-64">
+                    <select id="categoryFilter" class="px-4 py-2 border border-input rounded-md bg-background">
+                        <option value="">All Categories</option>
+                        <option value="equity">Equity</option>
+                        <option value="debt">Debt</option>
+                        <option value="hybrid">Hybrid</option>
+                        <option value="gold">Gold</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="bg-card border border-border rounded-lg p-4 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Performance Period</label>
+                        <select id="performanceFilter" class="w-full p-2 border border-input rounded-md bg-background">
+                            <option value="1y">1 Year</option>
+                            <option value="3y">3 Years</option>
+                            <option value="5y">5 Years</option>
+                            <option value="10y">10 Years</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Min Return (%)</label>
+                        <input type="number" id="minReturn" placeholder="e.g., 10" 
+                               class="w-full p-2 border border-input rounded-md bg-background">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Max Expense Ratio (%)</label>
+                        <input type="number" id="maxExpense" placeholder="e.g., 2.5" step="0.1"
+                               class="w-full p-2 border border-input rounded-md bg-background">
+                    </div>
+                    <div class="flex items-end">
+                        <button id="applyFilters" class="w-full bg-primary text-primary-foreground px-4 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors">
+                            Apply Filters
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fund Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="fundGrid">
+                <!-- Fund Card 1 -->
+                <div class="fund-card bg-card border border-border rounded-lg p-6 transition-all duration-200" data-category="equity">
+                    <div class="flex justify-between items-start mb-3">
+                        <h4 class="font-semibold text-foreground">HDFC Top 100 Fund</h4>
+                        <span class="bg-accent text-accent-foreground px-2 py-1 rounded text-xs">Equity</span>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">NAV</span>
+                            <span class="font-medium">₹542.18</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">1Y Return</span>
+                            <span class="font-medium text-accent">14.2%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">3Y Return</span>
+                            <span class="font-medium text-accent">16.8%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">Expense Ratio</span>
+                            <span class="font-medium">1.85%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">Risk</span>
+                            <span class="font-medium text-orange-600">Moderate</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">AUM</span>
+                            <span class="font-medium">₹12,450 Cr</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-border">
+                        <div class="text-xs text-muted-foreground mb-2">Fund Manager: Rahul Singh</div>
+                        <div class="text-xs text-muted-foreground">Inception: Jan 2013</div>
+                    </div>
+                    <button class="w-full mt-4 bg-primary text-primary-foreground py-2 rounded-md text-sm font-medium hover:bg-primary/90 transition-colors">
+                        View Details
+                    </button>
+                </div>
+
+                <!-- Fund Card 2 -->
+                <div class="fund-card bg-card border border-border rounded-lg p-6 transition-all duration-200" data-category="equity">
+                    <div class="flex justify-between items-start mb-3">
+                        <h4 class="font-semibold text-foreground">SBI Blue Chip Fund</h4>
+                        <span class="bg-accent text-accent-foreground px-2 py-1 rounded text-xs">Equity</span>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">NAV</span>
+                            <span class="font-medium">₹68.24</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">1Y Return</span>
+                            <span class="font-medium text-accent">12.8%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">3Y Return</span>
+                            <span class="font-medium text-accent">15.4%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">Expense Ratio</span>
+                            <span class="font-medium">1.75%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">Risk</span>
+                            <span class="font-medium text-orange-600">Moderate</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">AUM</span>
+                            <span class="font-medium">₹28,750 Cr</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-border">
+                        <div class="text-xs text-muted-foreground mb-2">Fund Manager: Dinesh Ahuja</div>
+                        <div class="text-xs text-muted-foreground">Inception: Feb 2006</div>
+                    </div>
+                    <button class="w-full mt-4 bg-primary text-primary-foreground py-2 rounded-md text-sm font-medium hover:bg-primary/90 transition-colors">
+                        View Details
+                    </button>
+                </div>
+
+                <!-- Fund Card 3 -->
+                <div class="fund-card bg-card border border-border rounded-lg p-6 transition-all duration-200" data-category="debt">
+                    <div class="flex justify-between items-start mb-3">
+                        <h4 class="font-semibold text-foreground">HDFC Corporate Bond Fund</h4>
+                        <span class="bg-secondary text-secondary-foreground px-2 py-1 rounded text-xs">Debt</span>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">NAV</span>
+                            <span class="font-medium">₹24.18</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">1Y Return</span>
+                            <span class="font-medium text-accent">7.2%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">3Y Return</span>
+                            <span class="font-medium text-accent">8.1%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">Expense Ratio</span>
+                            <span class="font-medium">0.85%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">Risk</span>
+                            <span class="font-medium text-green-600">Low</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">AUM</span>
+                            <span class="font-medium">₹8,650 Cr</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-border">
+                        <div class="text-xs text-muted-foreground mb-2">Fund Manager: Anil Bamboli</div>
+                        <div class="text-xs text-muted-foreground">Inception: Mar 2010</div>
+                    </div>
+                    <button class="w-full mt-4 bg-primary text-primary-foreground py-2 rounded-md text-sm font-medium hover:bg-primary/90 transition-colors">
+                        View Details
+                    </button>
+                </div>
+
+                <!-- Fund Card 4 -->
+                <div class="fund-card bg-card border border-border rounded-lg p-6 transition-all duration-200" data-category="hybrid">
+                    <div class="flex justify-between items-start mb-3">
+                        <h4 class="font-semibold text-foreground">ICICI Balanced Advantage Fund</h4>
+                        <span class="bg-muted text-muted-foreground px-2 py-1 rounded text-xs">Hybrid</span>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">NAV</span>
+                            <span class="font-medium">₹42.86</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">1Y Return</span>
+                            <span class="font-medium text-accent">11.5%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">3Y Return</span>
+                            <span class="font-medium text-accent">13.2%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">Expense Ratio</span>
+                            <span class="font-medium">1.95%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">Risk</span>
+                            <span class="font-medium text-yellow-600">Moderate</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">AUM</span>
+                            <span class="font-medium">₹15,280 Cr</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-border">
+                        <div class="text-xs text-muted-foreground mb-2">Fund Manager: Ihab Dalwai</div>
+                        <div class="text-xs text-muted-foreground">Inception: Nov 2009</div>
+                    </div>
+                    <button class="w-full mt-4 bg-primary text-primary-foreground py-2 rounded-md text-sm font-medium hover:bg-primary/90 transition-colors">
+                        View Details
+                    </button>
+                </div>
+
+                <!-- Fund Card 5 -->
+                <div class="fund-card bg-card border border-border rounded-lg p-6 transition-all duration-200" data-category="gold">
+                    <div class="flex justify-between items-start mb-3">
+                        <h4 class="font-semibold text-foreground">SBI Gold Fund</h4>
+                        <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs">Gold</span>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">NAV</span>
+                            <span class="font-medium">₹18.45</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">1Y Return</span>
+                            <span class="font-medium text-accent">8.9%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">3Y Return</span>
+                            <span class="font-medium text-accent">10.2%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">Expense Ratio</span>
+                            <span class="font-medium">1.15%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">Risk</span>
+                            <span class="font-medium text-orange-600">Moderate</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">AUM</span>
+                            <span class="font-medium">₹2,450 Cr</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-border">
+                        <div class="text-xs text-muted-foreground mb-2">Fund Manager: Nitesh Jain</div>
+                        <div class="text-xs text-muted-foreground">Inception: Sep 2011</div>
+                    </div>
+                    <button class="w-full mt-4 bg-primary text-primary-foreground py-2 rounded-md text-sm font-medium hover:bg-primary/90 transition-colors">
+                        View Details
+                    </button>
+                </div>
+
+                <!-- Fund Card 6 -->
+                <div class="fund-card bg-card border border-border rounded-lg p-6 transition-all duration-200" data-category="equity">
+                    <div class="flex justify-between items-start mb-3">
+                        <h4 class="font-semibold text-foreground">Axis Bluechip Fund</h4>
+                        <span class="bg-accent text-accent-foreground px-2 py-1 rounded text-xs">Equity</span>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">NAV</span>
+                            <span class="font-medium">₹58.92</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">1Y Return</span>
+                            <span class="font-medium text-accent">15.6%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">3Y Return</span>
+                            <span class="font-medium text-accent">17.8%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">Expense Ratio</span>
+                            <span class="font-medium">1.68%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">Risk</span>
+                            <span class="font-medium text-orange-600">Moderate</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-muted-foreground">AUM</span>
+                            <span class="font-medium">₹32,180 Cr</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-border">
+                        <div class="text-xs text-muted-foreground mb-2">Fund Manager: Shreyash Devalkar</div>
+                        <div class="text-xs text-muted-foreground">Inception: Dec 2009</div>
+                    </div>
+                    <button class="w-full mt-4 bg-primary text-primary-foreground py-2 rounded-md text-sm font-medium hover:bg-primary/90 transition-colors">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance Analysis Section -->
+        <section id="performance" class="mb-12">
+            <h3 class="text-2xl font-semibold mb-6">Performance Analysis</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Fund Comparison -->
+                <div class="bg-card border border-border rounded-lg p-6">
+                    <h4 class="text-xl font-semibold mb-4">Fund Comparison</h4>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Fund 1</label>
+                                <select class="w-full p-2 border border-input rounded-md bg-background">
+                                    <option>HDFC Top 100 Fund</option>
+                                    <option>SBI Blue Chip Fund</option>
+                                    <option>ICICI Prudential Value Discovery Fund</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Fund 2</label>
+                                <select class="w-full p-2 border border-input rounded-md bg-background">
+                                    <option>Axis Bluechip Fund</option>
+                                    <option>Mirae Asset Large Cap Fund</option>
+                                    <option>UTI Mastershare Fund</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="bg-secondary rounded-lg p-4">
+                            <canvas id="comparisonChart" width="400" height="200"></canvas>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 text-center text-sm">
+                            <div>
+                                <div class="font-medium text-primary">HDFC Top 100</div>
+                                <div class="text-muted-foreground">3Y Return: 16.8%</div>
+                                <div class="text-muted-foreground">Volatility: 18.2%</div>
+                            </div>
+                            <div>
+                                <div class="font-medium text-accent">Axis Bluechip</div>
+                                <div class="text-muted-foreground">3Y Return: 17.8%</div>
+                                <div class="text-muted-foreground">Volatility: 19.1%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historical Returns -->
+                <div class="bg-card border border-border rounded-lg p-6">
+                    <h4 class="text-xl font-semibold mb-4">Historical Returns Analysis</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Select Fund</label>
+                            <select class="w-full p-2 border border-input rounded-md bg-background">
+                                <option>HDFC Top 100 Fund</option>
+                                <option>SBI Blue Chip Fund</option>
+                                <option>ICICI Prudential Value Discovery Fund</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-center">
+                            <div class="bg-secondary rounded-lg p-3">
+                                <div class="text-sm text-muted-foreground">1Y</div>
+                                <div class="font-bold text-accent">14.2%</div>
+                            </div>
+                            <div class="bg-secondary rounded-lg p-3">
+                                <div class="text-sm text-muted-foreground">5Y</div>
+                                <div class="font-bold text-accent">16.8%</div>
+                            </div>
+                            <div class="bg-secondary rounded-lg p-3">
+                                <div class="text-sm text-muted-foreground">10Y</div>
+                                <div class="font-bold text-accent">15.4%</div>
+                            </div>
+                            <div class="bg-secondary rounded-lg p-3">
+                                <div class="text-sm text-muted-foreground">15Y</div>
+                                <div class="font-bold text-accent">12.8%</div>
+                            </div>
+                        </div>
+                        <div class="bg-secondary rounded-lg p-4">
+                            <canvas id="historicalChart" width="400" height="200"></canvas>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-sm text-muted-foreground">Fund Benchmark: Nifty 100 TRI</div>
+                            <div class="text-sm text-muted-foreground">Alpha: 1.2% | Beta: 0.95 | Sharpe Ratio: 0.68</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-card border-t border-border mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">MutualFund Pro</h3>
+                    <p class="text-muted-foreground text-sm">Professional mutual fund analysis platform for informed investment decisions.</p>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4">Calculators</h4>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li><a href="#" class="hover:text-primary">SIP Calculator</a></li>
+                        <li><a href="#" class="hover:text-primary">Rolling Returns</a></li>
+                        <li><a href="#" class="hover:text-primary">NAV Tracker</a></li>
+                        <li><a href="#" class="hover:text-primary">Swap Analyzer</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4">Analysis</h4>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li><a href="#" class="hover:text-primary">Fund Database</a></li>
+                        <li><a href="#" class="hover:text-primary">Performance</a></li>
+                        <li><a href="#" class="hover:text-primary">Comparison</a></li>
+                        <li><a href="#" class="hover:text-primary">Risk Analysis</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4">Support</h4>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li><a href="#" class="hover:text-primary">Documentation</a></li>
+                        <li><a href="#" class="hover:text-primary">API Integration</a></li>
+                        <li><a href="#" class="hover:text-primary">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-primary">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-border mt-8 pt-8 text-center text-sm text-muted-foreground">
+                <p>&copy; 2024 MutualFund Pro. All rights reserved. | Disclaimer: Mutual fund investments are subject to market risks.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Financial calculation functions
+        function calculateSIP(monthlyAmount, years, annualReturn) {
+            const monthlyReturn = annualReturn / 100 / 12;
+            const totalMonths = years * 12;
+            const futureValue = monthlyAmount * (((Math.pow(1 + monthlyReturn, totalMonths) - 1) / monthlyReturn) * (1 + monthlyReturn));
+            const totalInvestment = monthlyAmount * totalMonths;
+            const totalGains = futureValue - totalInvestment;
+            
+            return {
+                futureValue: Math.round(futureValue),
+                totalInvestment: Math.round(totalInvestment),
+                totalGains: Math.round(totalGains)
+            };
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // SIP Calculator Implementation
+        function updateSIPCalculator() {
+            const amount = parseInt(document.getElementById('sipAmount').value);
+            const years = parseInt(document.getElementById('sipYears').value);
+            const returnRate = parseFloat(document.getElementById('sipReturn').value);
+            
+            document.getElementById('sipAmountDisplay').textContent = formatCurrency(amount);
+            document.getElementById('sipYearsDisplay').textContent = `${years} Years`;
+            document.getElementById('sipReturnDisplay').textContent = `${returnRate}%`;
+            
+            const result = calculateSIP(amount, years, returnRate);
+            
+            document.getElementById('totalInvestment').textContent = formatCurrency(result.totalInvestment);
+            document.getElementById('maturityValue').textContent = formatCurrency(result.futureValue);
+            document.getElementById('totalGains').textContent = formatCurrency(result.totalGains);
+        }
+
+        // Chart.js implementations
+        let rollingReturnsChart, navChart, comparisonChart, historicalChart;
+
+        function initializeCharts() {
+            // Rolling Returns Chart
+            const rollingCtx = document.getElementById('rollingReturnsChart').getContext('2d');
+            rollingReturnsChart = new Chart(rollingCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: '1Y Rolling Returns',
+                        data: [12.5, 14.2, 16.8, 13.4, 15.9, 18.2, 16.5, 14.8, 17.3, 15.1, 19.2, 14.2],
+                        borderColor: 'hsl(221.2 83.2% 53.3%)',
+                        backgroundColor: 'hsla(221.2, 83.2%, 53.3%, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            grid: {
+                                color: 'hsl(214.3 31.8% 91.4%)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'hsl(214.3 31.8% 91.4%)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // NAV Chart
+            const navCtx = document.getElementById('navChart').getContext('2d');
+            navChart = new Chart(navCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'NAV',
+                        data: [475, 482, 498, 489, 512, 528, 535, 518, 542, 538, 545, 542],
+                        borderColor: 'hsl(142.1 76.2% 36.3%)',
+                        backgroundColor: 'hsla(142.1, 76.2%, 36.3%, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            grid: {
+                                color: 'hsl(214.3 31.8% 91.4%)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'hsl(214.3 31.8% 91.4%)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Comparison Chart
+            const compCtx = document.getElementById('comparisonChart').getContext('2d');
+            comparisonChart = new Chart(compCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2019', '2020', '2021', '2022', '2023', '2024'],
+                    datasets: [{
+                        label: 'HDFC Top 100',
+                        data: [14.2, -5.8, 22.5, 8.1, 16.8, 14.2],
+                        borderColor: 'hsl(221.2 83.2% 53.3%)',
+                        backgroundColor: 'hsla(221.2, 83.2%, 53.3%, 0.1)',
+                        tension: 0.4
+                    }, {
+                        label: 'Axis Bluechip',
+                        data: [16.5, -3.2, 25.8, 9.4, 17.8, 15.6],
+                        borderColor: 'hsl(142.1 76.2% 36.3%)',
+                        backgroundColor: 'hsla(142.1, 76.2%, 36.3%, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            grid: {
+                                color: 'hsl(214.3 31.8% 91.4%)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'hsl(214.3 31.8% 91.4%)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Historical Chart
+            const histCtx = document.getElementById('historicalChart').getContext('2d');
+            historicalChart = new Chart(histCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['1Y', '3Y', '5Y', '10Y', '15Y'],
+                    datasets: [{
+                        label: 'Fund Returns',
+                        data: [14.2, 16.8, 15.4, 14.1, 12.8],
+                        backgroundColor: 'hsl(221.2 83.2% 53.3%)',
+                        borderColor: 'hsl(221.2 83.2% 53.3%)',
+                        borderWidth: 1
+                    }, {
+                        label: 'Benchmark',
+                        data: [13.1, 15.2, 14.8, 13.5, 12.1],
+                        backgroundColor: 'hsl(142.1 76.2% 36.3%)',
+                        borderColor: 'hsl(142.1 76.2% 36.3%)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'hsl(214.3 31.8% 91.4%)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'hsl(214.3 31.8% 91.4%)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Fund Swap Analysis
+        function calculateSwapAnalysis() {
+            const amount = parseFloat(document.getElementById('swapAmount').value);
+            const holdingPeriod = parseFloat(document.getElementById('holdingPeriod').value);
+            
+            // Mock calculations - in production, use real data
+            const exitLoad = amount * 0.01; // 1% exit load
+            const taxImpact = amount * 0.024; // 2.4% tax on gains
+            const totalCost = exitLoad + taxImpact;
+            const projectedBenefit = amount * 0.09; // 9% additional benefit
+            const netBenefit = projectedBenefit - totalCost;
+            
+            document.getElementById('exitLoad').textContent = formatCurrency(exitLoad);
+            document.getElementById('taxImpact').textContent = formatCurrency(taxImpact);
+            document.getElementById('totalCost').textContent = formatCurrency(totalCost);
+            document.getElementById('projectedBenefit').textContent = formatCurrency(projectedBenefit);
+            document.getElementById('netBenefit').textContent = formatCurrency(netBenefit);
+        }
+
+        // Fund filtering functionality
+        function filterFunds() {
+            const category = document.getElementById('categoryFilter').value;
+            const searchTerm = document.getElementById('fundSearch').value.toLowerCase();
+            const fundCards = document.querySelectorAll('.fund-card');
+            
+            fundCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                const fundName = card.querySelector('h4').textContent.toLowerCase();
+                
+                const categoryMatch = !category || cardCategory === category;
+                const searchMatch = !searchTerm || fundName.includes(searchTerm);
+                
+                if (categoryMatch && searchMatch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Rolling returns period selection
+        function updateRollingPeriod(period) {
+            document.querySelectorAll('.rolling-period').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-primary-foreground');
+                btn.classList.add('bg-muted', 'text-muted-foreground');
+            });
+            
+            event.target.classList.remove('bg-muted', 'text-muted-foreground');
+            event.target.classList.add('bg-primary', 'text-primary-foreground');
+            
+            // Update chart data based on period
+            // In production, fetch real data for the selected period
+            rollingReturnsChart.update();
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize SIP calculator
+            updateSIPCalculator();
+            
+            // Initialize charts
+            initializeCharts();
+            
+            // Initialize swap analysis
+            calculateSwapAnalysis();
+            
+            // SIP Calculator event listeners
+            ['sipAmount', 'sipYears', 'sipReturn'].forEach(id => {
+                document.getElementById(id).addEventListener('input', updateSIPCalculator);
+            });
+            
+            // Fund search and filter
+            document.getElementById('fundSearch').addEventListener('input', filterFunds);
+            document.getElementById('categoryFilter').addEventListener('change', filterFunds);
+            
+            // Rolling returns period buttons
+            document.querySelectorAll('.rolling-period').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    updateRollingPeriod(this.getAttribute('data-period'));
+                });
+            });
+            
+            // Swap analysis inputs
+            ['swapAmount', 'holdingPeriod'].forEach(id => {
+                document.getElementById(id).addEventListener('input', calculateSwapAnalysis);
+            });
+            
+            // Apply filters button
+            document.getElementById('applyFilters').addEventListener('click', function() {
+                // TODO: Implement advanced filtering logic
+                console.log('Advanced filters applied');
+            });
+            
+            // Navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelectorAll('.nav-item').forEach(nav => {
+                        nav.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Smooth scroll to section
+                    const target = this.getAttribute('href');
+                    if (target && target !== '#') {
+                        document.querySelector(target).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+
+        // TODO: Implement API integrations for production
+        // - AMFI API for official fund data
+        // - NSE/BSE APIs for real-time NAV updates  
+        // - Fund house APIs for detailed information
+        // - Financial data providers for historical data
+        
+        // TODO: Implement additional features for production
+        // - User authentication and portfolio tracking
+        // - Real-time alerts and notifications
+        // - Advanced charting with technical indicators
+        // - Export functionality for reports
+        // - Mobile app integration capabilities
+    </script>
+</body>
+</html>
